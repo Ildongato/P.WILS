@@ -1,6 +1,6 @@
 /* The header uses the pig mark; the complete badge remains in the entry and footer. */
 :root{--brand-width:104px;--brand-icon-width:52px}
-.brand{width:var(--brand-icon-width);aspect-ratio:224/238;padding:0}
+.brand{width:var(--brand-icon-width);aspect-ratio:134/135;padding:0}
 .brand img{width:100%;height:100%;object-fit:contain}
 .entry-brand{width:var(--brand-width);height:auto}
 .closing-chapter .footer-brand img{width:120px;height:auto;filter:none}
