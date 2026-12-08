@@ -10,9 +10,12 @@
  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
  const roomy = matchMedia('(min-width:1101px) and (min-height:800px)');
  const images = {
-  founder: { src: '../assets/history/pierre-wils-kleur-v1.jpg', alt: 'Archive portrait of founder Pierre Wils', caption: 'Pierre Wils, founder. Year of photograph unknown.', width: 1451, height: 1084 },
+  founder: { src: '../assets/history/pierre-portret-recht-v2.jpg', alt: 'Archive portrait of founder Pierre Wils', caption: 'Pierre Wils, founder. Year of photograph unknown.', width: 1044, height: 1600 },
+  production: { src: '../assets/history/archief-productie-v2.jpg', alt: 'Archive photograph of production at Wils', caption: 'Archive photograph of production. Year of photograph unknown.', width: 1600, height: 1045 },
+  transport: { src: '../assets/history/archief-vrachtwagen-v2.jpg', alt: 'Historical Wils truck', caption: 'Historical company vehicle. Year and location unknown.', width: 1600, height: 964 },
   location: { src: '../assets/history/wils-grobbendonk-scherp-v1.jpg', alt: 'Archive photograph of the Wils site in Grobbendonk', caption: 'Archive photograph of the Grobbendonk site. Year of photograph unknown.', width: 1499, height: 1049 },
-  solar: { src: '../assets/company/luchtfoto-wils.webp', alt: 'Aerial view of the Wils site in Grobbendonk with solar panels', caption: 'The Wils site with solar panels. Year of photograph unknown.', width: 1538, height: 1023 }
+  jubilee: { src: '../assets/photography-2026/wils-luchtfoto-jubileum.jpg', alt: 'Aerial view of the P. Wils site in Grobbendonk', caption: 'The P. Wils site in Grobbendonk.', width: 1920, height: 1080 },
+  solar: { src: '../assets/photography-2026/zonnepanelen-drone-2026.jpg', alt: 'Aerial photograph of solar panels on the P. Wils roof', caption: 'Solar panels on the P. Wils roof.', width: 1920, height: 1080 }
  };
  let currentYear = '', currentKey = 'founder', requestedKey = '', request = 0, motion = null, scheduled = false;
  function stopMotion() {
@@ -62,10 +65,13 @@
   const line=(header?.getBoundingClientRect().height || 0)+60;
   let active=events[0];
   events.forEach(item => { if(item.getBoundingClientRect().top<=line) active=item; });
-  // At the document end the final event cannot always reach the header line.
-  // Select it while still visible instead of leaving the previous archive up.
+  // Show the solar photograph when its entry reaches the reading area.
+  const solarEvent = events.find(item => item.dataset.archiveKey === 'solar');
+  const solarBounds = solarEvent?.getBoundingClientRect();
+  if (solarBounds && solarBounds.top <= line + 100 && solarBounds.bottom > line) active = solarEvent;
+  // The final event needs its image as soon as it enters the reading area.
   const last=events[events.length-1], bounds=last.getBoundingClientRect();
-  if(scrollY+innerHeight>=root.scrollHeight-2 && bounds.top<innerHeight && bounds.bottom>line) active=last;
+  if (bounds.top <= line + 100 && bounds.bottom > line) active=last;
   setYear(active);
  }
  function schedule() { if(!scheduled) { scheduled=true; requestAnimationFrame(update); } }

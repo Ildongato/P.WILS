@@ -68,6 +68,8 @@
   addEventListener('pageshow', event => { if (event.persisted) { stopCueHint(); syncScrollCue(); } });
   reduced.addEventListener('change', () => { stopCueHint(); syncScrollCue(); });
   const film = $('.hero-film');
+  const videoControl = $('.hero-video-control');
+  let userPausedVideo = false;
   const languageReturns = $$('[data-language-return]');
   const homeRegions = [headerNode, heroContent, $('.skip-link'), ...$$('main > section:not(.intro-scene)')].filter(Boolean);
   let entryState = root.classList.contains('entry-pending') ? 'entry' : 'ready';
@@ -93,19 +95,33 @@
   addEventListener('resize', scheduleHeaderSurface, { passive: true });
   window.ScrollTrigger?.addEventListener('refresh', scheduleHeaderSurface);
   function syncMedia() {
-    const paused = reduced.matches || document.hidden || !mediaVisible || (entryState === 'ready' && heroCovered);
+    const paused = reduced.matches || userPausedVideo || document.hidden || !mediaVisible || (entryState === 'ready' && heroCovered);
     root.classList.toggle('media-paused', paused);
+    if (videoControl) videoControl.hidden = reduced.matches || !root.classList.contains('has-film');
     // A still poster is sufficient for reduced motion; defer the MP4 request.
-    if (!paused && !film.getAttribute('src') && film.dataset.droneSrc.trim()) {
-      film.src = film.dataset.droneSrc.trim();
-      film.load();
+    if (!paused && !film.getAttribute('src')) {
+      // Choose once so rotation or resizing never starts a second video download.
+      const mobile = film.dataset.droneSrcMobile?.trim();
+      const source = matchMedia('(max-width: 820px)').matches && mobile
+        ? mobile : film.dataset.droneSrc?.trim();
+      if (source) { film.src = source; film.load(); }
     }
     if (!film.getAttribute('src')) return;
     if (paused) film.pause();
-    else film.play().catch(() => root.classList.remove('has-film'));
+    else film.play().catch(() => { root.classList.remove('has-film'); if (videoControl) videoControl.hidden = true; });
   }
-  film.addEventListener('playing', () => root.classList.add('has-film'));
-  film.addEventListener('error', () => root.classList.remove('has-film'));
+  videoControl?.addEventListener('click', () => {
+    userPausedVideo = !userPausedVideo;
+    videoControl.classList.toggle('is-user-paused', userPausedVideo);
+    const label = english
+      ? (userPausedVideo ? 'Play video' : 'Pause video')
+      : (userPausedVideo ? 'Video afspelen' : 'Video pauzeren');
+    videoControl.setAttribute('aria-label', label);
+    videoControl.title = label;
+    syncMedia();
+  });
+  film.addEventListener('playing', () => { root.classList.add('has-film'); if (videoControl && !reduced.matches) videoControl.hidden = false; });
+  film.addEventListener('error', () => { root.classList.remove('has-film'); if (videoControl) videoControl.hidden = true; });
   document.addEventListener('visibilitychange', syncMedia);
   const mediaObserver = new IntersectionObserver(entries => {
     mediaVisible = entries[0].isIntersecting; syncMedia();

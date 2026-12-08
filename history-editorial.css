@@ -145,3 +145,18 @@ html.history-flow .history-panel .history-image-stage{border-radius:var(--detail
 @media print{
  html.history-flow .history-tabs{position:static}
 }
+
+/* A slightly taller crop gives the founder's vertical portrait more breathing room. */
+.history-chapter .history-image-stage:has(> img[src$="pierre-portret-recht-v2.jpg"]){aspect-ratio:6/5}
+.history-chapter .history-image-stage > img[src$="pierre-portret-recht-v2.jpg"]{
+ position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;
+ object-fit:cover;object-position:50% 7%;
+}
+.history-scroll .history-shared-visual:has(.history-image-stage > img[src$="pierre-portret-recht-v2.jpg"]){
+ width:min(100%,calc((100svh - var(--header-h) - 340px)*6/5));
+}
+
+/* Let the 1960 production image fill the frame, including the shared stage. */
+.history-chapter .history-image-stage > img[src$="archief-productie-v2.jpg"]{
+ object-fit:cover;object-position:center;
+}

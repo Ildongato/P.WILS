@@ -11,7 +11,7 @@
  const pages={ 'index.html':'home','producten.html':'products','kwaliteit.html':'quality','bedrijf.html':'company','contact.html':'contact' };
  const photoRoles=new Set(['products','quality','company','contact']);
  const textNames=new Set(['nieuws.html','werken-bij-wils.html','sector-vakbeurzen.html','privacy-nl.html']);
- const images={home:'assets/video/industrial-aerial-poster.jpg',products:'assets/page-headers/producten-marmer-breed-v40.jpg',quality:'assets/page-headers/kwaliteit.jpg',company:'assets/page-headers/bedrijf.jpg',contact:'assets/page-headers/contact.jpg'};
+ const images={home:'assets/video/pwils-drone-edit1-poster.jpg',products:'assets/photography-2026/producten-header-dsc06492.jpg',quality:'assets/photography-2026/productie.jpg',company:'assets/photography-2026/vestiging.jpg',contact:'assets/photography-2026/contact-06526.jpg'};
  function route(value,base){
   if(!value)return null;
   try{
@@ -160,9 +160,11 @@
    const link=event.target?.closest?.('a[href]');
    if(!link||link.hasAttribute('download')||(link.target&&link.target!=='_self'))return;
    const target=route(link.href,base);
-   if(!target||!images[target.role]||warm.has(target.role))return;
-   const image=new win.Image();image.decoding='async';image.src=new URL(images[target.role],base).href;
-   warm.set(target.role,image);
+   if(!target||!images[target.role])return;
+   const imagePath=images[target.role];
+   if(warm.has(imagePath))return;
+   const image=new win.Image();image.decoding='async';image.src=new URL(imagePath,base).href;
+   warm.set(imagePath,image);
   }
   if(supported){
    root.dataset.wilsTransitions='106';

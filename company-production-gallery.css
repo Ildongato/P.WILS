@@ -1,0 +1,14 @@
+/* Photography stays in the existing production composition; controls stay outside its fade mask. */
+.company-page .company-production-gallery .company-workfloor-media img[hidden]{display:none!important}
+.company-page .company-production-gallery__meta{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:8px 0 0;color:#606060;font-size:14px;line-height:1.4}
+.company-page .company-production-gallery__meta [data-gallery-caption-output]{min-width:0}
+.company-page .company-production-gallery__controls{display:flex;align-items:center;flex:none;gap:1px;color:var(--ink,#171717)}
+.company-page .company-production-gallery__controls[hidden]{display:none}
+.company-page .company-production-gallery__controls button{display:grid;place-items:center;width:44px;height:44px;padding:12px;border:0;border-radius:8px;background:transparent;color:inherit;cursor:pointer}
+.company-page .company-production-gallery__controls button:hover{color:var(--accent,#ff4108)}
+.company-page .company-production-gallery__controls button:focus-visible{outline:2px solid var(--ink,#171717);outline-offset:-2px}
+.company-page .company-production-gallery__controls svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.company-page .company-production-gallery__controls [data-gallery-count]{min-width:3.5em;text-align:center;font-size:13px;line-height:1.4;font-variant-numeric:tabular-nums}
+@media screen and (min-width:1001px){
+ .grid-system-115.company-page .company-production-intro .company-production-gallery__meta{right:var(--gutter);bottom:16px;display:flex;align-items:center;gap:8px;margin:0;padding:0 4px 0 12px;border-radius:8px;background:rgba(255,255,255,.95);color:#252525;font-size:13px;line-height:1.4}
+}

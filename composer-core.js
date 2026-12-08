@@ -2,7 +2,7 @@
   'use strict';
   const departments={
     algemeen:{label:'Algemene vraag / ik weet het nog niet',sourceRecipient:'info@vleesbedrijf-wils.be',confirmed:true},
-    verkoop:{label:'Producten, offerte of maatwerk',sourceRecipient:'Luca.wils@vleesbedrijf-wils.be',confirmed:false},
+    verkoop:{label:'Producten of offerte',sourceRecipient:'Luca.wils@vleesbedrijf-wils.be',confirmed:false},
     logistiek:{label:'Logistiek / productie',sourceRecipient:'info@vleesbedrijf-wils.be',confirmed:true},
     kwaliteit:{label:'Kwaliteit / documentatie',sourceRecipient:'quality@vleesbedrijf-wils.be',confirmed:false},
     hr:{label:'HR / secretariaat',sourceRecipient:'info@vleesbedrijf-wils.be',confirmed:true},

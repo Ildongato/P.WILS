@@ -7,7 +7,7 @@
   'use strict';
   const departments={
     algemeen:{label:"General enquiry",recipient:'info@vleesbedrijf-wils.be'},
-    verkoop:{label:"Products, quotes or custom specifications",recipient:'Luca.wils@vleesbedrijf-wils.be'},
+    verkoop:{label:"Products or quotes",recipient:'Luca.wils@vleesbedrijf-wils.be'},
     logistiek:{label:"Logistics / production",recipient:'info@vleesbedrijf-wils.be'},
     kwaliteit:{label:"Quality / documentation",recipient:'quality@vleesbedrijf-wils.be'},
     hr:{label:"HR / administration",recipient:'info@vleesbedrijf-wils.be'},

@@ -74,3 +74,6 @@
 @media(prefers-reduced-motion:reduce){
   .contact-page .contact-opening-data .contact-immediate a{transition:none}
 }
+
+/* Keep the contact photograph's subject in view in wide and narrow banners. */
+.page-banner--contact .page-banner-media img.contact-photo-2026{object-position:66% 55%}

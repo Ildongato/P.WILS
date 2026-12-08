@@ -1,0 +1,68 @@
+/* The next image fades over the previous image without shifting the frame. */
+[data-gallery-ready] :is(.company-workfloor-media, .pg-storage-gallery__frame) {
+  display: grid;
+  isolation: isolate;
+}
+[data-gallery-ready] :is(.company-workfloor-media, .pg-storage-gallery__frame) > img {
+  grid-area: 1 / 1;
+  min-width: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .4s cubic-bezier(.4, 0, .2, 1), visibility 0s linear .4s;
+}
+[data-gallery-ready] :is(.company-workfloor-media, .pg-storage-gallery__frame) > img.gallery-leaving {
+  z-index: 0;
+  opacity: 1;
+  visibility: visible;
+  transition: none;
+}
+[data-gallery-ready] :is(.company-workfloor-media, .pg-storage-gallery__frame) > img.gallery-active {
+  z-index: 1;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity .4s cubic-bezier(.4, 0, .2, 1);
+}
+[data-gallery-controls] button.gallery-dot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 32px;
+  padding: 0;
+  border-radius: 4px;
+  transition: width .25s ease;
+}
+[data-gallery-controls] button.gallery-dot::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 99px;
+  background: currentColor;
+  opacity: .35;
+  transition: width .25s ease;
+}
+[data-gallery-controls] button.gallery-dot[aria-current="true"] { width: 34px; }
+[data-gallery-controls] button.gallery-dot[aria-current="true"]::before { width: 18px; }
+[data-gallery-controls] button.gallery-dot[aria-current="true"]::after {
+  content: "";
+  position: absolute;
+  left: calc(50% - 9px);
+  width: 18px;
+  height: 5px;
+  border-radius: 99px;
+  background: currentColor;
+  transform-origin: left center;
+}
+[data-gallery-timer="running"] [data-gallery-controls] button.gallery-dot[aria-current="true"]::after {
+  animation: gallery-progress 2.8s linear forwards;
+}
+@keyframes gallery-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-gallery-ready] :is(.company-workfloor-media, .pg-storage-gallery__frame) > img { transition: none !important; }
+  [data-gallery-controls] button.gallery-dot { transition: none; }
+  [data-gallery-controls] button.gallery-dot::before { transition: none; }
+  [data-gallery-controls] button.gallery-dot::after { animation: none !important; }
+}
