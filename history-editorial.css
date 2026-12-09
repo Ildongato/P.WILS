@@ -156,3 +156,5 @@ html.history-flow .history-panel .history-image-stage{border-radius:var(--detail
 .history-chapter .history-image-stage > img[src$="archief-productie-v2.jpg"]{
  object-fit:cover;object-position:center;
 }
+
+.history-visual figcaption:empty{display:none}

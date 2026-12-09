@@ -10,12 +10,12 @@
  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
  const roomy = matchMedia('(min-width:1101px) and (min-height:800px)');
  const images = {
-  founder: { src: '../assets/history/pierre-portret-recht-v2.jpg', alt: 'Archive portrait of founder Pierre Wils', caption: 'Pierre Wils, founder. Year of photograph unknown.', width: 1044, height: 1600 },
-  production: { src: '../assets/history/archief-productie-v2.jpg', alt: 'Archive photograph of production at Wils', caption: 'Archive photograph of production. Year of photograph unknown.', width: 1600, height: 1045 },
-  transport: { src: '../assets/history/archief-vrachtwagen-v2.jpg', alt: 'Historical Wils truck', caption: 'Historical company vehicle. Year and location unknown.', width: 1600, height: 964 },
-  location: { src: '../assets/history/wils-grobbendonk-scherp-v1.jpg', alt: 'Archive photograph of the Wils site in Grobbendonk', caption: 'Archive photograph of the Grobbendonk site. Year of photograph unknown.', width: 1499, height: 1049 },
-  jubilee: { src: '../assets/photography-2026/wils-luchtfoto-jubileum.jpg', alt: 'Aerial view of the P. Wils site in Grobbendonk', caption: 'The P. Wils site in Grobbendonk.', width: 1920, height: 1080 },
-  solar: { src: '../assets/photography-2026/zonnepanelen-drone-2026.jpg', alt: 'Aerial photograph of solar panels on the P. Wils roof', caption: 'Solar panels on the P. Wils roof.', width: 1920, height: 1080 }
+  founder: { src: '../assets/history/pierre-portret-recht-v2.jpg', alt: 'Archive portrait of founder Pierre Wils', caption: 'Pierre Wils · founder', width: 1044, height: 1600 },
+  production: { src: '../assets/history/archief-productie-v2.jpg', alt: 'Archive photograph of production at Wils', caption: 'From the company archive · production', width: 1600, height: 1045 },
+  transport: { src: '../assets/history/archief-vrachtwagen-v2.jpg', alt: 'Historical Wils truck', caption: 'From the company archive · transport', width: 1600, height: 964 },
+  location: { src: '../assets/history/wils-grobbendonk-scherp-v1.jpg', alt: 'Archive photograph of the Wils site in Grobbendonk', caption: 'From the company archive · Grobbendonk', width: 1499, height: 1049 },
+  jubilee: { src: '../assets/photography-2026/wils-luchtfoto-jubileum.jpg', alt: 'Aerial view of the P. Wils site in Grobbendonk', caption: '', width: 1920, height: 1080 },
+  solar: { src: '../assets/photography-2026/zonnepanelen-drone-2026.jpg', alt: 'Aerial photograph of solar panels on the P. Wils roof', caption: '', width: 1920, height: 1080 }
  };
  let currentYear = '', currentKey = 'founder', requestedKey = '', request = 0, motion = null, scheduled = false;
  function stopMotion() {

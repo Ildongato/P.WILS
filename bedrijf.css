@@ -167,3 +167,6 @@
  .company-opening.page-intro{padding-top:0}
  .company-event,.company-investment{break-inside:avoid}
 }
+
+.company-history-heading .company-history-archive-note{font-size:14px;line-height:1.5;color:var(--muted);margin-top:12px}
+.company-inline-archive figcaption:empty{display:none}
