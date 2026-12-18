@@ -1,0 +1,28 @@
+.range-guidance {
+  margin-block-start: 32px;
+  padding-block-start: 24px;
+  border-top: 1px solid var(--rule);
+  break-inside: avoid;
+}
+.range-guidance h3 {
+  margin: 0 0 20px;
+  font-size: 22px;
+  line-height: 1.2;
+  letter-spacing: -.025em;
+  font-weight: 550;
+}
+.range-guidance dl {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: var(--grid-main-gap,32px);
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.range-guidance dt {font-weight: 550}
+.range-guidance dd {margin: 4px 0 0; max-width: 46ch; color: var(--muted); text-wrap: pretty}
+@media screen and (max-width: 820px) {
+  .range-guidance {margin-block-start: 24px; padding-block-start: 20px}
+  .range-guidance dl {grid-template-columns: 1fr; gap: 16px}
+  .range-guidance dd {max-width: 64ch}
+}

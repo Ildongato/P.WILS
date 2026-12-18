@@ -92,6 +92,88 @@
   addEventListener('scroll', scheduleHeaderSurface, { passive: true });
   addEventListener('resize', scheduleHeaderSurface, { passive: true });
   window.ScrollTrigger?.addEventListener('refresh', scheduleHeaderSurface);
+  // Append the same fragmented MP4 on a continuous timeline. A native loop
+  // seeks to zero and stalls while the decoder restarts at each wrap.
+  function loadFilm(source, mobile) {
+    const Media = window.MediaSource || window.ManagedMediaSource;
+    const mime = 'video/mp4; codecs="avc1.' + (mobile ? '64001f' : '640032') + '"';
+    function nativeLoop() {
+      film.loop = true;
+      film.src = source;
+      film.load();
+    }
+    if (!Media?.isTypeSupported(mime) || !window.ReadableStream) return nativeLoop();
+
+    const media = new Media();
+    const url = URL.createObjectURL(media);
+    const controller = new AbortController();
+    const { signal } = controller;
+    const chunks = [];
+    let buffer, reader, reading = false, offset = 0, cycle = 0, duration = 0;
+    function fallback() {
+      if (signal.aborted) return;
+      controller.abort();
+      URL.revokeObjectURL(url);
+      nativeLoop();
+      syncMedia();
+    }
+    async function maintain() {
+      if (!buffer || buffer.updating || reading || signal.aborted) return;
+      try {
+        const now = film.currentTime;
+        const ranges = buffer.buffered;
+        const end = ranges.length ? ranges.end(ranges.length - 1) : 0;
+        if (end - now > 4) return;
+        if (ranges.length && now - ranges.start(0) > 6.5) {
+          buffer.remove(0, now - 3.5);
+          return;
+        }
+        // Keep only a few seconds decoded ahead, even on the first pass.
+        if (reader && offset === chunks.length) {
+          reading = true;
+          const { value, done } = await reader.read();
+          reading = false;
+          if (signal.aborted) return;
+          if (!done) {
+            // Some browsers supply the whole MP4 in a single read.
+            for (let i = 0; i < value.length; i += 262144) {
+              chunks.push(value.subarray(i, i + 262144));
+            }
+          } else {
+            reader = null;
+            duration = end;
+            if (!duration) return fallback();
+          }
+        }
+        if (!reader && offset === chunks.length) {
+          buffer.timestampOffset = ++cycle * duration;
+          offset = 0;
+        }
+        buffer.appendBuffer(chunks[offset++]);
+      } catch { fallback(); }
+    }
+    async function start() {
+      try {
+        const response = await fetch(source, { signal });
+        if (!response.ok || !response.body) return fallback();
+        reader = response.body.getReader();
+        buffer = media.addSourceBuffer(mime);
+        buffer.addEventListener('error', fallback, { signal });
+        buffer.addEventListener('updateend', () => {
+          if (film.paused && !root.classList.contains('media-paused')) syncMedia();
+          maintain();
+        }, { signal });
+        film.addEventListener('timeupdate', maintain, { signal });
+        film.addEventListener('play', maintain, { signal });
+        maintain();
+      } catch { fallback(); }
+    }
+    film.addEventListener('error', fallback, { signal });
+    media.addEventListener('sourceopen', start, { once: true, signal });
+    media.addEventListener('sourceclose', fallback, { signal });
+    film.loop = false;
+    film.src = url;
+  }
   function syncMedia() {
     const paused = reduced.matches || document.hidden || !mediaVisible || (entryState === 'ready' && heroCovered);
     root.classList.toggle('media-paused', paused);
@@ -101,7 +183,7 @@
       const mobile = film.dataset.droneSrcMobile?.trim();
       const source = matchMedia('(max-width: 820px)').matches && mobile
         ? mobile : film.dataset.droneSrc?.trim();
-      if (source) { film.src = source; film.load(); }
+      if (source) loadFilm(source, source === mobile);
     }
     if (!film.getAttribute('src')) return;
     if (paused) film.pause();
