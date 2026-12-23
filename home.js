@@ -92,6 +92,39 @@
   addEventListener('scroll', scheduleHeaderSurface, { passive: true });
   addEventListener('resize', scheduleHeaderSurface, { passive: true });
   window.ScrollTrigger?.addEventListener('refresh', scheduleHeaderSurface);
+  // The other language is a separate document. Bridge its load with the last
+  // visible frame and the position within one cycle of the shared film.
+  const filmKey = 'wils:entry-film';
+  let cycleLength = 0, resumeAt = 0;
+  function rememberFilm(link) {
+    if (reduced.matches || film.readyState < 2 || film.paused) return;
+    try {
+      const frame = document.createElement('canvas');
+      frame.width = Math.min(1280, film.videoWidth);
+      frame.height = Math.round(frame.width * film.videoHeight / film.videoWidth);
+      frame.getContext('2d').drawImage(film, 0, 0, frame.width, frame.height);
+      sessionStorage.setItem(filmKey, JSON.stringify({
+        to: link.href, at: Date.now(), time: film.currentTime % (cycleLength || Infinity),
+        poster: frame.toDataURL('image/jpeg', .88)
+      }));
+    } catch { /* Navigation still works when storage is disabled. */ }
+  }
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(filmKey));
+    sessionStorage.removeItem(filmKey);
+    if (saved?.to === location.href && Date.now() - saved.at < 10000 &&
+        !reduced.matches && saved.time > 0 && saved.time < 120 &&
+        saved.poster.startsWith('data:image/jpeg;base64,')) {
+      $('.hero-aerial').src = saved.poster;
+      resumeAt = saved.time;
+    }
+  } catch { /* Use the standard poster. */ }
+  function resumeFilm() {
+    if (!resumeAt) return;
+    const time = resumeAt;
+    resumeAt = 0;
+    film.currentTime = time;
+  }
   // Append the same fragmented MP4 on a continuous timeline. A native loop
   // seeks to zero and stalls while the decoder restarts at each wrap.
   function loadFilm(source, mobile) {
@@ -99,6 +132,7 @@
     const mime = 'video/mp4; codecs="avc1.' + (mobile ? '64001f' : '640032') + '"';
     function nativeLoop() {
       film.loop = true;
+      if (resumeAt) film.addEventListener('loadedmetadata', resumeFilm, { once: true });
       film.src = source;
       film.load();
     }
@@ -123,7 +157,8 @@
         const now = film.currentTime;
         const ranges = buffer.buffered;
         const end = ranges.length ? ranges.end(ranges.length - 1) : 0;
-        if (end - now > 4) return;
+        if (resumeAt && end > resumeAt) resumeFilm();
+        if (end - Math.max(now, resumeAt) > 4) return;
         if (ranges.length && now - ranges.start(0) > 6.5) {
           buffer.remove(0, now - 3.5);
           return;
@@ -142,6 +177,7 @@
           } else {
             reader = null;
             duration = end;
+            cycleLength = duration;
             if (!duration) return fallback();
           }
         }
@@ -189,7 +225,9 @@
     if (paused) film.pause();
     else film.play().catch(() => { root.classList.remove('has-film'); });
   }
-  film.addEventListener('playing', () => { root.classList.add('has-film'); });
+  film.addEventListener('playing', () => {
+    if (!resumeAt && !film.seeking) root.classList.add('has-film');
+  });
   film.addEventListener('error', () => { root.classList.remove('has-film'); });
   document.addEventListener('visibilitychange', syncMedia);
   const mediaObserver = new IntersectionObserver(entries => {
@@ -309,8 +347,11 @@
     } catch { complete(); }
   }
   function chooseLanguage(event) {
-    if (event.currentTarget.dataset.entryLanguage !== currentLanguage || event.button !== 0 ||
-        event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (event.currentTarget.dataset.entryLanguage !== currentLanguage) {
+      rememberFilm(event.currentTarget);
+      return;
+    }
     event.preventDefault();
     if (entryState !== 'entry') return;
     const url = new URL(location.href);

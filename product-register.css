@@ -95,7 +95,7 @@ main>section[id]{scroll-margin-top:calc(var(--header-h) - 1px)}
  .product-specs>div{grid-template-columns:104px minmax(0,1fr);gap:12px}
 }
 /* Carry the accepted hierarchy across home, keeping each chapter's composition. */
-.company-copy h2,.quality-heading h2,.history-heading h2,.contact-intro h2{font-size:var(--section-title);font-weight:560;line-height:1.12;letter-spacing:-.03em}
+.export-copy h2,.company-copy h2,.quality-heading h2,.history-heading h2,.contact-intro h2{font-size:var(--section-title);font-weight:560;line-height:1.12;letter-spacing:-.03em}
 .proof-copy h3{font-size:22px;line-height:1.2}
 .company-chapter>.chapter-frame,.quality-chapter>.chapter-frame{padding:56px 0}
 .closing-chapter>.chapter-frame{padding-top:56px}
@@ -104,9 +104,9 @@ main>section[id]{scroll-margin-top:calc(var(--header-h) - 1px)}
  .closing-chapter>.chapter-frame{padding-top:48px}
 }
 @media(max-width:600px){
- .company-copy h2,.quality-heading h2,.history-heading h2,.contact-intro h2{font-size:34px}
+ .export-copy h2,.company-copy h2,.quality-heading h2,.history-heading h2,.contact-intro h2{font-size:34px}
  .company-chapter>.chapter-frame,.quality-chapter>.chapter-frame{padding:40px 0}
  .closing-chapter>.chapter-frame{padding-top:40px}
  .proof-copy h3{font-size:20px}
 }
-@media(max-width:360px){.company-copy h2,.quality-heading h2,.history-heading h2,.contact-intro h2{font-size:32px}}
+@media(max-width:360px){.export-copy h2,.company-copy h2,.quality-heading h2,.history-heading h2,.contact-intro h2{font-size:32px}}

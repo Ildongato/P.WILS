@@ -24,11 +24,6 @@
 .site-header [data-switch-language]:is(:hover,:focus-visible) {
   text-decoration: underline 2px var(--accent);
 }
-.entry-layout .entry-choice-panel {
-  margin: auto;
-  padding: 0 0 var(--header-h);
-}
-.entry-layout .entry-languages a { font-size: clamp(48px, 5vw, 76px); }
 .site-footer .footer-utility { border-top: 1px solid var(--footer-rule, var(--rule)); }
 
 .language-switch-status:empty { display: none; }
@@ -46,4 +41,69 @@
 }
 @media (max-width: 1100px) {
   .ui-enhanced .language-switch { display: none; }
+}
+
+/* The language screen shares the film and logo position with the home page. */
+.hero-entry-shade {
+  background: linear-gradient(180deg, #0e141945, transparent 30%, #0d141a40 51%, #080d13db);
+}
+.entry-layout .entry-choice-panel {
+  margin: auto 0 0;
+  max-width: none;
+  padding: 28px 0 max(5svh, 24px, env(safe-area-inset-bottom));
+}
+.entry-layout .entry-languages {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6vw;
+}
+.entry-layout .entry-languages a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 56px;
+  padding-block: .48em;
+  gap: 12px;
+  font-size: clamp(28px, 4.2vw, 40px);
+  font-weight: 500;
+  letter-spacing: -.03em;
+}
+.entry-languages svg { width: .6em; height: auto; flex: none }
+.entry-languages .language-line { top: 0; bottom: auto; height: 1px; background: #fff9 }
+@media (max-width: 540px), (max-width: 680px) and (orientation: portrait) {
+  .entry-layout .entry-languages { grid-template-columns: 1fr; gap: 0 }
+  .entry-layout .entry-languages a { font-size: clamp(29px, 8.2vw, 36px); padding-block: .5em }
+}
+@media (max-height: 500px) {
+  .entry-layout .entry-choice-panel { padding-block: 12px max(16px, env(safe-area-inset-bottom)) }
+  .entry-layout .entry-languages a { font-size: clamp(22px, 4vw, 30px); min-height: 44px; padding-block: .28em }
+}
+@media (min-width: 1101px) and (pointer: fine), (min-width: 1367px) {
+  .hero-entry-shade {
+    background: linear-gradient(180deg, #0d151c44, #0d151c88 44%, #0d151c88 56%, #0d151c44);
+  }
+  .entry-layout .entry-choice-panel {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+  }
+  .entry-layout .entry-languages {
+    grid-template-columns: 1fr 1px 1fr;
+    gap: clamp(24px, 2.1vw, 38px);
+    font-size: clamp(30px, 2.42vw, 42px);
+  }
+  .entry-layout .entry-languages a { font-size: inherit; line-height: 1.15; padding-block: 10px }
+  .entry-languages svg { display: none }
+  .entry-languages .language-line { top: auto; bottom: 0; background: transparent; height: 2px }
+  .entry-languages::before {
+    content: "";
+    height: .81em;
+    background: #ffffff94;
+    order: 1;
+  }
+  .entry-languages a:first-child { justify-self: end }
+  .entry-languages a:last-child { order: 2; justify-self: start }
 }

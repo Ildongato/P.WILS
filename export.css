@@ -1,32 +1,60 @@
 .export-chapter {
   position: relative;
-  background: var(--surface);
+  overflow: hidden;
+  background: linear-gradient(var(--canvas), #f2f4f3 30%);
+  color: var(--ink);
 }
 .export-layout {
-  display: grid;
-  grid-template-columns: minmax(0,5fr) minmax(0,7fr);
-  align-items: center;
-  gap: 32px;
-  padding-block: clamp(56px, 5vw, 88px);
+  position: relative;
+  padding-block: clamp(60px, 7vw, 132px);
+}
+.export-copy {
+  position: relative;
+  z-index: 1;
 }
 .export-copy h2 {
   margin: 0 0 20px;
-  font-size: var(--section-title);
-  line-height: 1.12;
+  max-width: 11ch;
   text-wrap: balance;
 }
 .export-copy p {
-  max-width: 39ch;
+  margin: 0;
+  max-width: min(36ch, 40vw);
   font-size: 18px;
   line-height: 1.5;
-  color: var(--muted);
+  color: inherit;
   text-wrap: pretty;
 }
-.export-copy .text-link { margin-top: 20px }
-.export-layout img { display: block; width: 100%; height: auto }
+.export-copy .text-link { margin-top: 24px }
+.export-layout > img {
+  position: absolute;
+  width: 99%;
+  max-width: none;
+  height: auto;
+  /* Keep the mask anchored to the visible crop, even on wide screens. */
+  max-height: 100%;
+  object-fit: cover;
+  right: -12%;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  filter: brightness(.96);
+  --fade: linear-gradient(90deg, transparent, #0001 16%, black 46%);
+  --vertical-fade: linear-gradient(to bottom, transparent, #0001 4%, #0008 11%, #000e 18%, black 24%, black 86%, #0009 93%, transparent);
+  -webkit-mask-image: var(--fade), var(--vertical-fade);
+  -webkit-mask-composite: source-in;
+  mask-image: var(--fade), var(--vertical-fade);
+  mask-composite: intersect;
+}
 @media (max-width: 760px) {
-  .export-layout { grid-template-columns: 1fr; gap: 30px; padding-block: 42px }
-  .export-copy h2 { margin-bottom: 14px }
-  .export-copy p { font-size: 17px }
-  .export-copy .text-link { margin-top: 14px }
+  .export-layout { padding-block: 55px }
+  .export-copy p { font-size: 17px; max-width: 34ch }
+  .export-layout > img {
+    width: 162%;
+    max-height: 90%;
+    right: -36%;
+    top: 45%;
+    opacity: .81;
+    --fade: linear-gradient(90deg, transparent 11%, #0005 42%, #0009 65%, black 85%);
+  }
 }
