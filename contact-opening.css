@@ -75,5 +75,18 @@
   .contact-page .contact-opening-data .contact-immediate a{transition:none}
 }
 
-/* Keep the contact photograph's subject in view in wide and narrow banners. */
-.page-banner--contact .page-banner-media img.contact-photo-2026{object-position:66% 55%}
+/* Keep both vehicles outside the frame, including on short landscape screens. */
+.page-banner--contact .page-banner-media {
+  container: loading-bays / size;
+}
+.inner-page .page-banner--contact .page-banner-media img {
+  object-position: 40% 48%;
+  transform-origin: 25% 52%;
+  scale: 1.59;
+}
+@container loading-bays (max-aspect-ratio: 4/3) {
+  .inner-page .page-banner--contact .page-banner-media img {
+    object-position: 37% 50%;
+    scale: 1.31;
+  }
+}
