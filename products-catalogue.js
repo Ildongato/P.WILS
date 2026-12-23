@@ -42,7 +42,7 @@
     let id;
     try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
     if (id.startsWith('productgroep-')) id = id.slice(13);
-    id = ({'snuiten-en-oren':'snuiten','zwoerd-en-kin':'zwoerd','assortiment':'productgids','gids':'productgids','mogelijkheden':'maatwerk','uitvoering':'maatwerk','vraag':'aanvraag'})[id] || id;
+    id = ({'snuiten-en-oren':'snuiten','zwoerd-en-kin':'zwoerd','assortiment':'productgids','gids':'productgids','mogelijkheden':'productgids','uitvoering':'productgids','maatwerk':'productgids','vraag':'aanvraag'})[id] || id;
     if (id.startsWith('snit-')) id = 'product-' + id.slice(5);
     const target = document.getElementById(id);
     const row = target?.matches('[data-product-row]') ? target : null;

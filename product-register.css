@@ -92,7 +92,7 @@ main>section[id]{scroll-margin-top:calc(var(--header-h) - 1px)}
  .group-tab{font-size:17px}
  .group-tabs{gap:0 16px}
  .product-disclosure summary{font-size:17px;gap:8px}
- .product-specs>div{grid-template-columns:100px minmax(0,1fr);gap:12px}
+ .product-specs>div{grid-template-columns:104px minmax(0,1fr);gap:12px}
 }
 /* Carry the accepted hierarchy across home, keeping each chapter's composition. */
 .company-copy h2,.quality-heading h2,.history-heading h2,.contact-intro h2{font-size:var(--section-title);font-weight:560;line-height:1.12;letter-spacing:-.03em}

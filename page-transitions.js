@@ -11,7 +11,7 @@
  const pages={ 'index.html':'home','producten.html':'products','kwaliteit.html':'quality','bedrijf.html':'company','contact.html':'contact' };
  const photoRoles=new Set(['products','quality','company','contact']);
  const textNames=new Set(['nieuws.html','werken-bij-wils.html','sector-vakbeurzen.html','privacy-nl.html']);
- const images={home:'assets/video/pwils-drone-edit2-poster.jpg?v=clear36',products:'assets/photography-2026/producten-retouche.jpg',quality:'assets/photography-2026/kwaliteit-logo.jpg',company:'assets/photography-2026/vestiging.jpg',contact:'assets/photography-2026/expeditie.jpg?v=8f856465'};
+ const images={home:'assets/video/pwils-drone-edit3-poster.jpg?v=clear36',products:'assets/photography-2026/producten-retouche.jpg',quality:'assets/photography-2026/kwaliteit-logo.jpg',company:'assets/photography-2026/vestiging-zon.webp',contact:'assets/photography-2026/expeditie.jpg?v=8f856465'};
  function route(value,base){
   if(!value)return null;
   try{

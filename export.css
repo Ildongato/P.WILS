@@ -1,0 +1,32 @@
+.export-chapter {
+  position: relative;
+  background: var(--surface);
+}
+.export-layout {
+  display: grid;
+  grid-template-columns: minmax(0,5fr) minmax(0,7fr);
+  align-items: center;
+  gap: 32px;
+  padding-block: clamp(56px, 5vw, 88px);
+}
+.export-copy h2 {
+  margin: 0 0 20px;
+  font-size: var(--section-title);
+  line-height: 1.12;
+  text-wrap: balance;
+}
+.export-copy p {
+  max-width: 39ch;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+.export-copy .text-link { margin-top: 20px }
+.export-layout img { display: block; width: 100%; height: auto }
+@media (max-width: 760px) {
+  .export-layout { grid-template-columns: 1fr; gap: 30px; padding-block: 42px }
+  .export-copy h2 { margin-bottom: 14px }
+  .export-copy p { font-size: 17px }
+  .export-copy .text-link { margin-top: 14px }
+}

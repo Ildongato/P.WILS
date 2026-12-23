@@ -1,10 +1,12 @@
+:root:lang(en) { --anniversary-emblem: url("en/assets/wils-70-host.svg"); }
+
 /* Het jubileumbeeld gebruikt dezelfde krans als de homeheader. */
-.company-page .company-archive-photo:has(> img[src$="wils-luchtfoto-jubileum.jpg"]) {
+.company-page .company-archive-photo:has(> img[src$="wils-luchtfoto-jubileum.webp"]) {
   position: relative;
 }
 
-.history-chapter .history-image-stage:has(> img[src$="wils-luchtfoto-jubileum.jpg"])::before,
-.company-page .company-archive-photo:has(> img[src$="wils-luchtfoto-jubileum.jpg"])::before {
+.history-chapter .history-image-stage:has(> img[src$="wils-luchtfoto-jubileum.webp"])::before,
+.company-page .company-archive-photo:has(> img[src$="wils-luchtfoto-jubileum.webp"])::before {
   content: "";
   position: absolute;
   z-index: 1;
@@ -13,8 +15,8 @@
   pointer-events: none;
 }
 
-.history-chapter .history-image-stage:has(> img[src$="wils-luchtfoto-jubileum.jpg"])::after,
-.company-page .company-archive-photo:has(> img[src$="wils-luchtfoto-jubileum.jpg"])::after {
+.history-chapter .history-image-stage:has(> img[src$="wils-luchtfoto-jubileum.webp"])::after,
+.company-page .company-archive-photo:has(> img[src$="wils-luchtfoto-jubileum.webp"])::after {
   content: "";
   position: absolute;
   z-index: 2;
@@ -23,7 +25,7 @@
   width: min(42%, 170px);
   aspect-ratio: 250.65 / 162.26;
   transform: translate(-50%, -50%);
-  background: url("assets/wils-70-host-v150.svg") center / contain no-repeat;
+  background: var(--anniversary-emblem, url("assets/wils-70-host-v150.svg")) center / contain no-repeat;
   filter: drop-shadow(0 1px 3px rgba(0, 0, 0, .35));
   pointer-events: none;
 }

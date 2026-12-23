@@ -1161,7 +1161,7 @@
       $$('.proof-row,.news-row').forEach((el, i) => block(el, i % 3 * .06));
       $$('.company-copy,.company-evidence').forEach(el => block(el, 0, { distance: 8, duration: .4 }));
       media($('.company-photo'));
-      $$('.products-heading,.group-tabs,.bespoke-row').forEach(el => block(el, 0, { distance: 8, duration: .4 }));
+      $$('.products-heading,.group-tabs').forEach(el => block(el, 0, { distance: 8, duration: .4 }));
       $$('.product-panel-body').forEach(composition);
       if (storyMode || compactMode) media($('.history-image-stage', sharedHistoryVisual));
       else yearPanels.forEach(panel => media($('.history-image-stage', panel)));

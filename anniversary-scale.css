@@ -3,3 +3,22 @@
 @media(min-width:821px) and (min-height:521px){
  .hero-title-group>.hero-anniversary{width:clamp(96px,7.31vw,116px)}
 }
+
+/* Keep the title, wreath and action together on short landscape screens. */
+@media screen and (min-width:568px) and (max-height:520px) {
+ :root .intro-scene .hero-stage { height:100svh; min-height:0 }
+ :root .hero-stage .hero-content {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  min-height:0;
+  padding-block:var(--header-h) calc(24px + env(safe-area-inset-bottom));
+ }
+ :root .hero-content>.hero-title-group { grid-column:1; align-self:end }
+ :root .hero-content>.hero-lead { grid-column:2; align-self:end }
+ :root .hero-title { font-size:clamp(31px,4.4vw,46px) }
+ :root .hero-action { gap:10px }
+ :root .hero-action .action-primary { padding-inline:16px }
+}
+@media screen and (min-width:568px) and (max-height:520px) {
+  :root:lang(nl) .hero-title { font-size:clamp(28px,4.2vw,44px) }
+}

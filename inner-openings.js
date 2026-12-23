@@ -78,7 +78,7 @@
     const item = items.find(entry => entry.link === link);
     if (!item || event.defaultPrevented || (event.button !== undefined && event.button !== 0) || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    const heading = headingFor(item.target);
+    const heading = item.target.querySelector(".product-category-browser") || headingFor(item.target);
     // Focusing also settles the page's existing first-appearance animation owner.
     focusTarget(heading);
     const top = Math.max(0, window.scrollY + heading.getBoundingClientRect().top - measure() - 16);

@@ -5,7 +5,6 @@
   const control = document.querySelector('[data-language-switch]');
   if (!control) return;
 
-  const trigger = control.querySelector('summary');
   const links = [...document.querySelectorAll('[data-switch-language]')];
   const form = document.querySelector('#request-form');
   const status = document.querySelector('#language-switch-status');
@@ -102,12 +101,6 @@
     }
   }
 
-  function close(restoreFocus = false) {
-    if (!control.open) return;
-    control.open = false;
-    if (restoreFocus) trigger.focus({ preventScroll: true });
-  }
-
   function showStorageMessage() {
     clearTimeout(statusTimer);
     status.textContent = english
@@ -137,23 +130,7 @@
           return;
         }
       }
-      close();
     });
   }
-  control.addEventListener('toggle', () => {
-    if (!control.open) control.querySelector('.language-documents').open = false;
-  });
-  document.addEventListener('pointerdown', event => {
-    if (!control.contains(event.target)) close();
-  });
-  document.addEventListener('focusin', event => {
-    if (!control.contains(event.target)) close();
-  });
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && control.open) close(true);
-  });
-  matchMedia('(max-width: 1100px)').addEventListener('change', () => close());
-  addEventListener('wils:page-snapshot', () => close());
-  addEventListener('pageshow', () => close());
   restoreDraft();
 })();

@@ -26,3 +26,6 @@
   .range-guidance dl {grid-template-columns: 1fr; gap: 16px}
   .range-guidance dd {max-width: 64ch}
 }
+
+/* The home product list already ends with a divider. */
+.products-chapter .range-guidance { border-top: 0; padding-block-start: 0; }

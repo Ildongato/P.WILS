@@ -7,8 +7,8 @@
   'use strict';
   const departments={
     algemeen:{label:"General enquiry",recipient:'info@vleesbedrijf-wils.be'},
-    verkoop:{label:"Products or quotes",recipient:'Luca.wils@vleesbedrijf-wils.be'},
-    logistiek:{label:"Logistics / production",recipient:'info@vleesbedrijf-wils.be'},
+    verkoop:{label:"Products or quotes",recipient:'luca.wils@vleesbedrijf-wils.be'},
+    logistiek:{label:"Logistics",recipient:'info@vleesbedrijf-wils.be'},
     kwaliteit:{label:"Quality / documentation",recipient:'quality@vleesbedrijf-wils.be'},
     hr:{label:"HR / administration",recipient:'info@vleesbedrijf-wils.be'},
     boekhouding:{label:"Accounts",recipient:'finance@vleesbedrijf-wils.be'},
@@ -16,10 +16,10 @@
     directie:{label:"Management",recipient:'eric.wils@vleesbedrijf-wils.be'}
   };
   const documents={brcgs:"BRCGS certificate",'beter-leven':"Beter Leven certificate",acs:"ACS certificate",ikb:"IKB certificate"};
-  const specificationLabels={cut:"Cut or composition",fat:"Target fat content",packaging:"Packaging and weight",state:"Fresh or frozen",quantity:"Quantity or frequency",timing:"Preferred timing"};
+  const specificationLabels={country:'Destination country',state:"Fresh or frozen",quantity:"Quantity or frequency",timing:"Preferred timing"};
   const stateLabels={Vers:'Fresh',Bevroren:'Frozen'};
   const topics=new Set(['snit','vetgehalte','verpakking','levering','productspecificatie','algemeen']);
-  const topicFields={snit:'cut',vetgehalte:'fat',verpakking:'packaging',levering:'timing',productspecificatie:'cut'};
+  const topicFields={levering:'country'};
   const has=(object,key)=>Object.prototype.hasOwnProperty.call(object,key);
   const clean=value=>wellFormed(value==null?'':value).trim();
   function wellFormed(value){
@@ -68,7 +68,7 @@
       const unique=[...new Map(products.map(product=>[product.slug||product.name,product])).values()];
       if(unique.length)lines.push('',"Products:",...unique.map(product=>'- '+clean(product.name||product.shortName)+(clean(product.code)?" (product code "+clean(product.code)+')':'')));
       const specifications=data.specifications||{},specified=Object.entries(specificationLabels).filter(([key])=>clean(specifications[key]));
-      if(specified.length)lines.push('',"Requested specifications:",...specified.map(([key,label])=>label+': '+clean(key==='state'?(stateLabels[specifications[key]]||''):specifications[key])));
+      if(specified.length)lines.push('',"Delivery:",...specified.map(([key,label])=>label+': '+clean(key==='state'?(stateLabels[specifications[key]]||''):specifications[key])));
     }
     const details=[["Name",data.name],["Company",data.company],["Email address",data.email],["Phone",data.phone]].filter(([,value])=>clean(value));
     lines.push('',"Contact details:",...details.map(([label,value])=>label+': '+clean(value)));
@@ -79,7 +79,7 @@
   function init(win){
     const doc=win.document,get=id=>doc.getElementById(id),form=get('request-form');
     if(!form||form.dataset.requestForm!=='87'||form.dataset.requestFormReady==='87')return null;
-    const requiredIds=['request-controls','request-email-help','request-department','request-message','request-name','request-email','request-company','request-phone','request-product-fields','request-cut','request-fat','request-packaging','request-state','request-quantity','request-timing','request-error-summary','request-recipient-hint','request-email-recipient','request-email-text','request-open-email','request-copy','request-download','request-action-status','request-fallback-status'];
+    const requiredIds=['request-controls','request-email-help','request-department','request-message','request-name','request-email','request-company','request-phone','request-product-fields','request-country','request-state','request-quantity','request-timing','request-error-summary','request-recipient-hint','request-email-recipient','request-email-text','request-open-email','request-copy','request-download','request-action-status','request-fallback-status'];
     if(requiredIds.some(id=>!get(id)))return null;
     form.dataset.requestFormReady='87';
     const productMode=form.dataset.requestMode==='product',department=get('request-department'),controls=get('request-controls'),emailHelp=get('request-email-help'),productFields=get('request-product-fields');
@@ -134,11 +134,11 @@
       const topicField=get('request-topic-field');if(topicField)topicField.hidden=productMode;
       get('request-recipient-hint').textContent="An email draft will be addressed to "+destination.recipient+". You send the message from your email app.";
       const help=get('request-message-help');
-      if(help)help.textContent=isProduct?"Describe your enquiry and add any product or specification details you already know.":destination.key==='kwaliteit'?"For a delivery enquiry, include the product code, label details and delivery reference.":destination.key==='logistiek'?"For a delivery or collection, include the reference and preferred arrival time.":"Describe your enquiry with the details you have so far.";
+      if(help)help.textContent=isProduct?"Describe your enquiry. You can also include a product and the destination country.":destination.key==='kwaliteit'?"For a delivery enquiry, include the product code, label details and delivery reference.":destination.key==='logistiek'?"For a delivery or collection, include the reference and preferred arrival time.":"Describe your enquiry with the details you have so far.";
       syncProductContext();refreshErrors();
     }
     function openTopic(topic){
-      if(!topic||!topics.has(topic)||topic==='algemeen')return;
+      if(topic!=='levering')return;
       const specifications=get('request-specifications');if(specifications)specifications.open=true;
     }
     // Native browser restoration owns entered values, including disclosures and
@@ -233,7 +233,7 @@
       if(checkbox){
         const alreadySelected=checkbox.checked;checkbox.checked=true;
         if(status)status.textContent=clean(product.shortName||product.name)+(alreadySelected?" already in your enquiry.":" added to your enquiry.");
-      }else if(status)status.textContent=topic==='verpakking'?"Enter your preferred packaging under Specification and delivery.":topic==='vetgehalte'?"Enter your target fat content under Specification and delivery.":topic==='snit'?"Enter your requested specifications under Specification and delivery.":topic==='levering'?"Enter the quantity and preferred timing under Specification and delivery.":"Add your product enquiry to the form.";
+      }else if(status)status.textContent='Enter your enquiry below.';
       departmentChanged();openTopic(topic);
       const hash='#'+inquirySection.id;
       if(win.location.hash!==hash&&win.history&&win.history.pushState)win.history.pushState(null,'',hash);

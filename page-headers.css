@@ -62,3 +62,12 @@ html:not(.ui-enhanced) .inner-page.has-page-banner main{padding-top:0!important}
 @media(max-width:360px){.page-banner{height:290px}.page-banner-title{font-size:36px}.page-banner-jumps{gap:0 14px}.page-banner-jumps a{font-size:14px}.inner-page.has-compact-opening .request-page .page-title,.inner-page.has-compact-opening .pg-opening h1{font-size:35px}}
 @media(prefers-reduced-motion:reduce){.page-banner-media img{transform:none!important}.page-banner-curtain{display:none}.page-banner-jumps a{transition:none}}
 @media print{.page-banner{height:auto;background:none;color:var(--ink);overflow:visible}.page-banner-media,.page-banner-shade,.page-banner-curtain,.page-banner-jumps{display:none}.page-banner-content{padding:0 0 24px;height:auto}.page-banner-title{font-size:32px}.page-banner-title [data-banner-title]{transform:none!important;opacity:1!important}.page-intro-strip-inner{display:block;padding-block:0 20px}.page-intro-strip-copy p{font-size:11pt}.page-intro-strip .quality-quick-documents{display:none}}
+
+/* Keep the entrance in view and shade the navigation and title separately. */
+.page-banner--company .page-banner-shade {
+  background: linear-gradient(0deg,rgba(0,0,0,.68),transparent 47%),
+              linear-gradient(180deg,rgba(0,0,0,.36),transparent 45%);
+}
+@media (max-width:600px) {
+  .inner-page .page-banner--company .page-banner-media img {object-position:8% 48%}
+}

@@ -138,3 +138,12 @@
  .contact-efficiency-84 :is(.contact-primary,.contact-directory,.contact-route){padding-block:20px}
  .contact-efficiency-84 .route-arrival{margin-top:20px}
 }
+
+/* Keep department names and pairs of contacts readable at intermediate widths. */
+.contact-directory .department-row :is(h3,p){text-wrap:balance}
+@media(min-width:821px){
+ .contact-directory .department-register .department-row{
+  grid-template-columns:minmax(0,1.08fr) minmax(0,1fr) minmax(240px,1fr);
+ }
+ .contact-directory .department-register .department-row h3{max-width:none}
+}

@@ -14,7 +14,7 @@
   production: { src: 'assets/history/archief-productie-v2.jpg', alt: 'Historische opname van de productie bij Wils', caption: 'Uit het bedrijfsarchief · productie', width: 1600, height: 1045 },
   transport: { src: 'assets/history/archief-vrachtwagen-v2.jpg', alt: 'Historische vrachtwagen van Wils', caption: 'Uit het bedrijfsarchief · transport', width: 1600, height: 964 },
   location: { src: 'assets/history/wils-grobbendonk-scherp-v1.jpg', alt: 'Archiefbeeld van de Wils-vestiging in Grobbendonk', caption: 'Uit het bedrijfsarchief · Grobbendonk', width: 1499, height: 1049 },
-  jubilee: { src: 'assets/photography-2026/wils-luchtfoto-jubileum.jpg', alt: 'Luchtbeeld van de vestiging van P. Wils in Grobbendonk', caption: '', width: 1920, height: 1080 },
+  jubilee: { src: 'assets/photography-2026/wils-luchtfoto-jubileum.webp', alt: 'Luchtbeeld van de vestiging van P. Wils in Grobbendonk', caption: '', width: 1920, height: 1080 },
   solar: { src: 'assets/photography-2026/zonnepanelen-drone-2026.jpg', alt: 'Dronebeeld van zonnepanelen op het dak van P. Wils', caption: '', width: 1920, height: 1080 }
  };
  let currentYear = '', currentKey = 'founder', requestedKey = '', request = 0, motion = null, scheduled = false;

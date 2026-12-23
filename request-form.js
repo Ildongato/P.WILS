@@ -7,8 +7,8 @@
   'use strict';
   const departments={
     algemeen:{label:'Algemene vraag',recipient:'info@vleesbedrijf-wils.be'},
-    verkoop:{label:'Producten of offerte',recipient:'Luca.wils@vleesbedrijf-wils.be'},
-    logistiek:{label:'Logistiek / productie',recipient:'info@vleesbedrijf-wils.be'},
+    verkoop:{label:'Producten of offerte',recipient:'luca.wils@vleesbedrijf-wils.be'},
+    logistiek:{label:'Logistiek',recipient:'info@vleesbedrijf-wils.be'},
     kwaliteit:{label:'Kwaliteit / documentatie',recipient:'quality@vleesbedrijf-wils.be'},
     hr:{label:'HR / secretariaat',recipient:'info@vleesbedrijf-wils.be'},
     boekhouding:{label:'Boekhouding',recipient:'finance@vleesbedrijf-wils.be'},
@@ -16,9 +16,9 @@
     directie:{label:'Directie',recipient:'eric.wils@vleesbedrijf-wils.be'}
   };
   const documents={brcgs:'BRCGS-certificaat','beter-leven':'Beter Leven-certificaat',acs:'ACS-certificaat',ikb:'IKB-certificaat'};
-  const specificationLabels={cut:'Snit / uitvoering',fat:'Gewenst vetgehalte',packaging:'Verpakking',state:'Vers of bevroren',quantity:'Hoeveelheid',timing:'Gewenste timing'};
+  const specificationLabels={country:'Land van levering',state:'Vers of bevroren',quantity:'Hoeveelheid',timing:'Gewenste timing'};
   const topics=new Set(['snit','vetgehalte','verpakking','levering','productspecificatie','algemeen']);
-  const topicFields={snit:'cut',vetgehalte:'fat',verpakking:'packaging',levering:'timing',productspecificatie:'cut'};
+  const topicFields={levering:'country'};
   const has=(object,key)=>Object.prototype.hasOwnProperty.call(object,key);
   const clean=value=>wellFormed(value==null?'':value).trim();
   function wellFormed(value){
@@ -67,7 +67,7 @@
       const unique=[...new Map(products.map(product=>[product.slug||product.name,product])).values()];
       if(unique.length)lines.push('','Producten:',...unique.map(product=>'- '+clean(product.name||product.shortName)+(clean(product.code)?' (artikelcode '+clean(product.code)+')':'')));
       const specifications=data.specifications||{},specified=Object.entries(specificationLabels).filter(([key])=>clean(specifications[key]));
-      if(specified.length)lines.push('','Gewenste uitvoering:',...specified.map(([key,label])=>label+': '+clean(specifications[key])));
+      if(specified.length)lines.push('','Levering:',...specified.map(([key,label])=>label+': '+clean(specifications[key])));
     }
     const details=[['Naam',data.name],['Bedrijf',data.company],['E-mailadres',data.email],['Telefoon',data.phone]].filter(([,value])=>clean(value));
     lines.push('','Contactgegevens:',...details.map(([label,value])=>label+': '+clean(value)));
@@ -78,7 +78,7 @@
   function init(win){
     const doc=win.document,get=id=>doc.getElementById(id),form=get('request-form');
     if(!form||form.dataset.requestForm!=='87'||form.dataset.requestFormReady==='87')return null;
-    const requiredIds=['request-controls','request-email-help','request-department','request-message','request-name','request-email','request-company','request-phone','request-product-fields','request-cut','request-fat','request-packaging','request-state','request-quantity','request-timing','request-error-summary','request-recipient-hint','request-email-recipient','request-email-text','request-open-email','request-copy','request-download','request-action-status','request-fallback-status'];
+    const requiredIds=['request-controls','request-email-help','request-department','request-message','request-name','request-email','request-company','request-phone','request-product-fields','request-country','request-state','request-quantity','request-timing','request-error-summary','request-recipient-hint','request-email-recipient','request-email-text','request-open-email','request-copy','request-download','request-action-status','request-fallback-status'];
     if(requiredIds.some(id=>!get(id)))return null;
     form.dataset.requestFormReady='87';
     const productMode=form.dataset.requestMode==='product',department=get('request-department'),controls=get('request-controls'),emailHelp=get('request-email-help'),productFields=get('request-product-fields');
@@ -133,11 +133,11 @@
       const topicField=get('request-topic-field');if(topicField)topicField.hidden=productMode;
       get('request-recipient-hint').textContent='Uw e-mail wordt voorbereid aan '+destination.recipient+'. U verstuurt het bericht zelf vanuit uw e-mailprogramma.';
       const help=get('request-message-help');
-      if(help)help.textContent=isProduct?'Beschrijf uw vraag. Vul bij de productkeuze en gewenste uitvoering alleen in wat u al weet.':destination.key==='kwaliteit'?'Vermeld bij een levering de productcode, etiketgegevens en leveringsreferentie.':destination.key==='logistiek'?'Vermeld bij een levering of afhaling de referentie en gewenste aankomst.':'Beschrijf uw vraag. Vermeld alleen wat u al weet.';
+      if(help)help.textContent=isProduct?'Beschrijf uw vraag. U kunt ook een product en het land van levering vermelden.':destination.key==='kwaliteit'?'Vermeld bij een levering de productcode, etiketgegevens en leveringsreferentie.':destination.key==='logistiek'?'Vermeld bij een levering of afhaling de referentie en gewenste aankomst.':'Beschrijf uw vraag. Vermeld alleen wat u al weet.';
       syncProductContext();refreshErrors();
     }
     function openTopic(topic){
-      if(!topic||!topics.has(topic)||topic==='algemeen')return;
+      if(topic!=='levering')return;
       const specifications=get('request-specifications');if(specifications)specifications.open=true;
     }
     // Native browser restoration owns entered values, including disclosures and
@@ -232,7 +232,7 @@
       if(checkbox){
         const alreadySelected=checkbox.checked;checkbox.checked=true;
         if(status)status.textContent=clean(product.shortName||product.name)+(alreadySelected?' staat al bij uw vraag.':' is toegevoegd aan uw vraag.');
-      }else if(status)status.textContent=topic==='verpakking'?'U kunt uw gewenste verpakking bij Specificatie en levering aanvullen.':topic==='vetgehalte'?'U kunt uw gewenste vetgehalte bij Specificatie en levering aanvullen.':topic==='snit'?'U kunt uw gewenste uitvoering bij Specificatie en levering aanvullen.':topic==='levering'?'U kunt de hoeveelheid en gewenste timing bij Specificatie en levering aanvullen.':'U kunt uw productvraag in het formulier aanvullen.';
+      }else if(status)status.textContent='Vul uw vraag hieronder aan.';
       departmentChanged();openTopic(topic);
       const hash='#'+inquirySection.id;
       if(win.location.hash!==hash&&win.history&&win.history.pushState)win.history.pushState(null,'',hash);
